@@ -1,7 +1,7 @@
 {
-  "name": "끼분",
-  "short_name": "끼분",
-  "description": "매일 한 칸씩 돌 위에 번지는 나만의 기분 이끼.",
+  "name": "이끼록",
+  "short_name": "이끼록",
+  "description": "매일 자라는 이끼로 돌아보는 내 기분",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f5f8f5",
