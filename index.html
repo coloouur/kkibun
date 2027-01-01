@@ -169,6 +169,84 @@
       min-width: 0;
     }
 
+    /* Splash / Cover screen */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 28px calc(52px + env(safe-area-inset-bottom));
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.42s ease, transform 0.42s ease;
+    }
+
+    .splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .splash-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .splash-logo {
+      width: 148px;
+      height: 148px;
+      object-fit: cover;
+      border-radius: 34px;
+      background: #ffffff;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+      animation: splashFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes splashFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .splash-title {
+      margin: 8px 0 0;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .splash-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .splash-tap {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      animation: splashPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes splashPulse {
+      0%, 100% { opacity: 0.46; }
+      50% { opacity: 1; }
+    }
+
     /* Onboarding Stone + Color Picker Screen */
     .onboarding {
       position: fixed;
@@ -1294,6 +1372,16 @@
   </style>
 </head>
 <body data-palette="green">
+  <!-- Splash / Cover Screen -->
+  <div class="splash-screen" id="splashScreen" role="button" tabindex="0" aria-label="터치하여 시작하기">
+    <div class="splash-center">
+      <img src="icon.png" alt="끼분 로고" class="splash-logo" />
+      <h1 class="splash-title">끼분</h1>
+      <p class="splash-sub">매일 한 칸씩 번지는 나만의 이끼.</p>
+    </div>
+    <span class="splash-tap">터치하여 시작하기</span>
+  </div>
+
   <!-- First-run Stone + Color Picker (Stone is permanent once chosen!) -->
   <div class="onboarding" id="stonePickerScreen" hidden>
     <div class="onb-inner">
@@ -2545,6 +2633,23 @@
       });
 
       applyPalette(getSavedPalette());
+      // Splash cover dismiss on tap / Enter / Space
+      const splash = document.getElementById("splashScreen");
+      if (splash) {
+        const dismissSplash = () => {
+          if (splash.classList.contains("hide")) return;
+          splash.classList.add("hide");
+          setTimeout(() => { splash.hidden = true; }, 440);
+        };
+        splash.addEventListener("click", dismissSplash);
+        splash.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            dismissSplash();
+          }
+        });
+      }
+
       renderAll();
       if (!getSavedStoneId()) {
         openOnboarding();
