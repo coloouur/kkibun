@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>이끼록</title>
   <meta name="description" content="매일 자라는 이끼로 돌아보는 내 기분" />
   <meta name="theme-color" content="#f5f8f5" media="(prefers-color-scheme: light)" />
@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="이끼록" />
   <meta property="og:title" content="이끼록" />
   <meta property="og:description" content="매일 자라는 이끼로 돌아보는 내 기분" />
-  <meta property="og:image" content="icon.png" />
+  <meta property="og:image" content="https://coloouur.github.io/kkibun/icon.png" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -151,6 +151,8 @@
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       font-size: 15px;
       line-height: 1.45;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
       overflow-x: hidden;
     }
 
@@ -933,7 +935,7 @@
       color: var(--text);
       padding: 0 13px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 16px;
       outline: none;
     }
 
@@ -2633,6 +2635,14 @@
       });
 
       applyPalette(getSavedPalette());
+      // Lock zoom on mobile Safari/browsers (pinch + gesture + double-tap)
+      document.addEventListener("gesturestart", (ev) => ev.preventDefault(), { passive: false });
+      document.addEventListener("gesturechange", (ev) => ev.preventDefault(), { passive: false });
+      document.addEventListener("gestureend", (ev) => ev.preventDefault(), { passive: false });
+      document.addEventListener("touchmove", (ev) => {
+        if (ev.touches && ev.touches.length > 1) ev.preventDefault();
+      }, { passive: false });
+
       // Splash cover dismiss on tap / Enter / Space
       const splash = document.getElementById("splashScreen");
       if (splash) {
