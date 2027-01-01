@@ -1,0 +1,17 @@
+{
+  "name": "끼분",
+  "short_name": "끼분",
+  "description": "매일 한 칸씩 돌 위에 번지는 나만의 기분 이끼.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#267339",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

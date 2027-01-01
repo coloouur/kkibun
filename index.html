@@ -1,0 +1,2555 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>끼분</title>
+  <meta name="description" content="매일 한 칸씩 돌 위에 번지는 나만의 기분 이끼." />
+  <meta name="theme-color" content="#f5f8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1511" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="끼분" />
+  <meta property="og:title" content="끼분" />
+  <meta property="og:description" content="매일 한 칸씩 돌 위에 번지는 나만의 기분 이끼." />
+  <meta property="og:image" content="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Hahmlet:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" />
+  <style>
+    /*
+     * Look brainstorm (3 distinct physical metaphors):
+     * 1) A damp Kyoto temple stone garden viewed from above (cool fog-stone ground, sculpted rock, velvety moss cushions)
+     * 2) A botanical glass specimen tray (warm ivory mat, pressed moss labels, brass pins)
+     * 3) A dark forest night terrarium (deep pine-charcoal ground, glowing emerald & amber lichen dots)
+     *
+     * Chosen: Misty temple stone garden — quiet morning fog ground (#F1F2EE) in light mode,
+     * deep forest slate (#0D110E) in dark mode. The permanently chosen stone sits as the living centerpiece;
+     * every logged day blooms a velvety moss tuft in the user's chosen monochromatic color family
+     * (lightest = 아주별로, deepest/strongest = 아주좋음), echoed below by a GitHub-style 365-day moss grid.
+     */
+
+    :root {
+      --bg: #f1f2ee;
+      --surface: #fbfcf9;
+      --surface-subtle: #e7eae3;
+      --border: #d5dacd;
+      --border-soft: #e2e6dc;
+      --text: #1c221d;
+      --text-muted: #58635a;
+      --focus-ring: #2d7a4a;
+
+      /* Empty tile */
+      --c-0: #e3e6de;
+      --c-0-border: rgba(28, 34, 29, 0.07);
+
+      /* Dynamic monochromatic mood palette (default: green) */
+      --accent: #175c27;
+      --c-1: #d4edd7;
+      --c-2: #9bd6a4;
+      --c-3: #5eb96d;
+      --c-4: #2d8f42;
+      --c-5: #175c27;
+      --c-1-ink: #175c27;
+      --c-2-ink: #175c27;
+      --c-3-ink: #ffffff;
+      --c-4-ink: #ffffff;
+      --c-5-ink: #ffffff;
+      --c-soft: #e3f2e5;
+      --c-soft-border: #2d8f42;
+
+      --pedestal: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #eaede5 72%, #e0e4da 100%);
+      --stone-shadow: rgba(28, 34, 29, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-card: 0 1px 3px rgba(28, 34, 29, 0.05);
+    }
+
+    /* Light-mode monochromatic palettes (1=아주별로 가장 연함 -> 5=아주좋음 가장 진함) */
+    [data-palette="green"] {
+      --accent: #175c27; --focus-ring: #2d8f42; --c-soft: #e3f2e5; --c-soft-border: #2d8f42;
+      --c-1: #d4edd7; --c-2: #9bd6a4; --c-3: #5eb96d; --c-4: #2d8f42; --c-5: #175c27;
+      --c-1-ink: #175c27; --c-2-ink: #12481f; --c-3-ink: #0f3d1a; --c-4-ink: #ffffff; --c-5-ink: #ffffff;
+    }
+    [data-palette="teal"] {
+      --accent: #115753; --focus-ring: #248c85; --c-soft: #e0f3f1; --c-soft-border: #248c85;
+      --c-1: #d1eeec; --c-2: #96d6d1; --c-3: #52b6af; --c-4: #228a83; --c-5: #115753;
+      --c-1-ink: #115753; --c-2-ink: #0d4542; --c-3-ink: #0a3634; --c-4-ink: #ffffff; --c-5-ink: #ffffff;
+    }
+    [data-palette="blue"] {
+      --accent: #164488; --focus-ring: #2a6fc9; --c-soft: #e3eefe; --c-soft-border: #2a6fc9;
+      --c-1: #d8e8fc; --c-2: #a3c8f7; --c-3: #619eee; --c-4: #2a6fc9; --c-5: #164488;
+      --c-1-ink: #164488; --c-2-ink: #12366e; --c-3-ink: #0d2b57; --c-4-ink: #ffffff; --c-5-ink: #ffffff;
+    }
+    [data-palette="purple"] {
+      --accent: #4d2587; --focus-ring: #7a4bbf; --c-soft: #eee6fb; --c-soft-border: #7a4bbf;
+      --c-1: #eadff9; --c-2: #ceb4f2; --c-3: #a67be4; --c-4: #7848bd; --c-5: #4d2587;
+      --c-1-ink: #4d2587; --c-2-ink: #3c1b6c; --c-3-ink: #ffffff; --c-4-ink: #ffffff; --c-5-ink: #ffffff;
+    }
+    [data-palette="rose"] {
+      --accent: #822040; --focus-ring: #be4369; --c-soft: #fae6ec; --c-soft-border: #be4369;
+      --c-1: #f9dfe7; --c-2: #efb1c3; --c-3: #df7492; --c-4: #bc4167; --c-5: #822040;
+      --c-1-ink: #822040; --c-2-ink: #6b1833; --c-3-ink: #ffffff; --c-4-ink: #ffffff; --c-5-ink: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d110e;
+        --surface: #151b16;
+        --surface-subtle: #1f2721;
+        --border: #2b352d;
+        --border-soft: #222a24;
+        --text: #e6ece7;
+        --text-muted: #93a196;
+        --c-0: #1f2621;
+        --c-0-border: rgba(230, 236, 231, 0.06);
+        --pedestal: radial-gradient(ellipse at 50% 42%, #1e2620 0%, #141a15 72%, #101511 100%);
+        --stone-shadow: rgba(0, 0, 0, 0.45);
+        --shadow-card: none;
+      }
+
+      [data-palette="green"] {
+        --accent: #5ee080; --focus-ring: #5ee080; --c-soft: rgba(68, 179, 98, 0.16); --c-soft-border: #46b863;
+        --c-1: #183d23; --c-2: #225e34; --c-3: #308a48; --c-4: #46b863; --c-5: #7be694;
+        --c-1-ink: #a8e8b6; --c-2-ink: #d4f7dc; --c-3-ink: #ffffff; --c-4-ink: #0a2411; --c-5-ink: #0a2411;
+      }
+      [data-palette="teal"] {
+        --accent: #68dfd8; --focus-ring: #68dfd8; --c-soft: rgba(56, 178, 172, 0.16); --c-soft-border: #40b5af;
+        --c-1: #143938; --c-2: #1d5856; --c-3: #2a8580; --c-4: #40b5af; --c-5: #7ee6e0;
+        --c-1-ink: #9be8e3; --c-2-ink: #d2f7f5; --c-3-ink: #ffffff; --c-4-ink: #092423; --c-5-ink: #092423;
+      }
+      [data-palette="blue"] {
+        --accent: #7ab3ff; --focus-ring: #7ab3ff; --c-soft: rgba(83, 144, 224, 0.18); --c-soft-border: #5390e0;
+        --c-1: #182f4f; --c-2: #22497e; --c-3: #326bb5; --c-4: #5390e0; --c-5: #8bc0ff;
+        --c-1-ink: #a8cdff; --c-2-ink: #d8e9ff; --c-3-ink: #ffffff; --c-4-ink: #0b1c36; --c-5-ink: #0b1c36;
+      }
+      [data-palette="purple"] {
+        --accent: #bc96f5; --focus-ring: #bc96f5; --c-soft: rgba(149, 104, 214, 0.18); --c-soft-border: #9568d6;
+        --c-1: #301d4d; --c-2: #4a2c78; --c-3: #6f44b0; --c-4: #9568d6; --c-5: #c6a5f7;
+        --c-1-ink: #d5bdf7; --c-2-ink: #ebe0fb; --c-3-ink: #ffffff; --c-4-ink: #1e0f33; --c-5-ink: #1e0f33;
+      }
+      [data-palette="rose"] {
+        --accent: #f28eae; --focus-ring: #f28eae; --c-soft: rgba(212, 98, 133, 0.18); --c-soft-border: #d46285;
+        --c-1: #471d2b; --c-2: #702b42; --c-3: #a33d5f; --c-4: #d46285; --c-5: #f59bb7;
+        --c-1-ink: #f5b2c7; --c-2-ink: #fce0e9; --c-3-ink: #ffffff; --c-4-ink: #2b0c16; --c-5-ink: #2b0c16;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100svh;
+      padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Onboarding Stone + Color Picker Screen */
+    .onboarding {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 26px 18px calc(34px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .onboarding[hidden] {
+      display: none;
+    }
+
+    .onb-inner {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: auto 0;
+    }
+
+    .onb-head {
+      text-align: center;
+    }
+
+    .onb-title {
+      margin: 0;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .onb-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .stone-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .stone-choices {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .stone-card {
+      appearance: none;
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 13px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .stone-card:active {
+      transform: scale(0.95);
+    }
+
+    .stone-card.selected {
+      border-color: var(--accent);
+      background: var(--c-soft);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .stone-card svg {
+      width: 100%;
+      max-width: 112px;
+      height: 76px;
+      display: block;
+    }
+
+    .stone-card-name {
+      font-size: 14.5px;
+      font-weight: 750;
+    }
+
+    .stone-card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    /* Color picker row */
+    .color-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .color-label {
+      font-size: 13.5px;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .color-label-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .palette-btn {
+      appearance: none;
+      border: 2px solid var(--border-soft);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 10px 4px 8px;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .palette-btn:active {
+      transform: scale(0.94);
+    }
+
+    .palette-btn.selected {
+      border-color: var(--accent);
+      background: var(--c-soft);
+    }
+
+    .palette-dots {
+      display: flex;
+      gap: 2px;
+    }
+
+    .palette-dots span {
+      width: 7px;
+      height: 14px;
+      border-radius: 2px;
+    }
+
+    .palette-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .onb-warn {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .confirm-box {
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .confirm-box[hidden] {
+      display: none;
+    }
+
+    .confirm-box p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .confirm-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 15px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary {
+        color: #0d110e;
+      }
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Color Modal (for changing moss color anytime) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    /* Minimal top bar: year switcher + moss color chip */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .header-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .color-chip {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .color-chip:active {
+      transform: scale(0.95);
+    }
+
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--c-4);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .year-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+      background: var(--surface-subtle);
+    }
+
+    .year-label {
+      min-width: 38px;
+      text-align: center;
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Card shell */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    /* Living Stone Hero Stage */
+    .stone-stage {
+      background: var(--pedestal);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stone-stage-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stone-meta-name {
+      color: var(--text);
+      font-weight: 750;
+    }
+
+    .coverage-pill {
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--c-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .hero-svg-wrap {
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 320 / 210;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .moss-tuft.draggable {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .moss-tuft.dragging {
+      cursor: grabbing;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    .stage-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .arrange-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .arrange-toggle.manual {
+      background: var(--c-soft);
+      color: var(--accent);
+      border-color: var(--c-soft-border);
+    }
+
+    .arrange-toggle:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes mossBloom {
+      0% { transform: scale(0.2); opacity: 0; }
+      65% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .moss-bloom {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mossBloom 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    }
+
+    /* Rotating tappable caption (fixed height so layout never jumps) */
+    .caption-btn {
+      appearance: none;
+      width: 100%;
+      height: 70px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      overflow: hidden;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .caption-btn {
+        background: rgba(255, 255, 255, 0.04);
+      }
+    }
+
+    .caption-btn:active {
+      transform: scale(0.98);
+    }
+
+    .stone-caption {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text);
+      text-align: center;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      word-break: keep-all;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .stone-caption.fading {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+
+    .caption-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .caption-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.2s ease, width 0.2s ease;
+    }
+
+    .caption-dot.active {
+      width: 14px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Day Picker & Quick Paint */
+    .picker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .date-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .selected-date {
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .badge-today {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--c-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .btn-pill {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mood-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 11px 4px 9px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.3), border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mood-btn:active {
+      transform: scale(0.92);
+    }
+
+    .mood-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px 8px 11px 9px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: transform 0.18s cubic-bezier(0.2, 1.2, 0.3, 1);
+    }
+
+    .mood-btn[data-mood="1"] .mood-swatch { background: var(--c-1); color: var(--c-1-ink); }
+    .mood-btn[data-mood="2"] .mood-swatch { background: var(--c-2); color: var(--c-2-ink); }
+    .mood-btn[data-mood="3"] .mood-swatch { background: var(--c-3); color: var(--c-3-ink); }
+    .mood-btn[data-mood="4"] .mood-swatch { background: var(--c-4); color: var(--c-4-ink); }
+    .mood-btn[data-mood="5"] .mood-swatch { background: var(--c-5); color: var(--c-5-ink); }
+
+    .mood-btn .mood-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .mood-btn.selected {
+      background: var(--c-soft);
+      border-color: var(--c-soft-border);
+      color: var(--accent);
+    }
+
+    .mood-btn.selected .mood-swatch {
+      transform: scale(1.1);
+    }
+
+    .note-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .note-input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .note-input:focus {
+      border-color: var(--focus-ring);
+    }
+
+    .btn-clear {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-clear[hidden] {
+      display: none;
+    }
+
+    .save-hint {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 6px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .save-hint.show {
+      opacity: 1;
+    }
+
+    /* Stats strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .stat-val.text-val {
+      font-family: "Pretendard", sans-serif;
+      font-size: 18px;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Graph header */
+    .graph-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .graph-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      min-height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Yearly Moss Grid */
+    .heatmap-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+
+    .heatmap-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 100%;
+    }
+
+    .month-labels {
+      display: grid;
+      grid-template-columns: 24px repeat(var(--weeks, 53), 14px);
+      gap: 3px;
+      align-items: end;
+      height: 16px;
+    }
+
+    .month-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .heatmap-body {
+      display: grid;
+      grid-template-columns: 24px repeat(var(--weeks, 53), 14px);
+      gap: 3px;
+    }
+
+    .dow-col {
+      display: grid;
+      grid-template-rows: repeat(7, 14px);
+      gap: 3px;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-right: 4px;
+      text-align: right;
+    }
+
+    .week-col {
+      display: grid;
+      grid-template-rows: repeat(7, 14px);
+      gap: 3px;
+    }
+
+    .cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid var(--c-0-border);
+      background: var(--c-0);
+      padding: 0;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .cell.out {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+
+    .cell[data-mood="1"] { background: var(--c-1); border-color: transparent; }
+    .cell[data-mood="2"] { background: var(--c-2); border-color: transparent; }
+    .cell[data-mood="3"] { background: var(--c-3); border-color: transparent; }
+    .cell[data-mood="4"] { background: var(--c-4); border-color: transparent; }
+    .cell[data-mood="5"] { background: var(--c-5); border-color: transparent; }
+
+    .cell.selected {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
+    }
+
+    .cell.is-today:not(.selected) {
+      box-shadow: inset 0 0 0 1.5px var(--text);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-scale {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-box {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      border: 1px solid var(--c-0-border);
+    }
+
+    /* Month view */
+    .month-cal[hidden], .heatmap-section[hidden] {
+      display: none;
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cal-month-title {
+      font-size: 16px;
+      font-weight: 750;
+    }
+
+    .cal-dow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1.5px solid var(--c-0-border);
+      background: var(--c-0);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .cal-day.out {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cal-day[data-mood="1"] { background: var(--c-1); color: var(--c-1-ink); border-color: transparent; }
+    .cal-day[data-mood="2"] { background: var(--c-2); color: var(--c-2-ink); border-color: transparent; }
+    .cal-day[data-mood="3"] { background: var(--c-3); color: var(--c-3-ink); border-color: transparent; }
+    .cal-day[data-mood="4"] { background: var(--c-4); color: var(--c-4-ink); border-color: transparent; }
+    .cal-day[data-mood="5"] { background: var(--c-5); color: var(--c-5-ink); border-color: transparent; }
+
+    .cal-day.selected {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 1px;
+    }
+
+    .cal-day.is-today:not(.selected) {
+      box-shadow: inset 0 0 0 2px var(--text);
+    }
+
+    .cal-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.75;
+    }
+
+    /* Distribution */
+    .dist-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--c-0);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      margin: 10px 0 12px;
+    }
+
+    .dist-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .dist-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .dist-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+    }
+
+    .dist-chip {
+      width: 100%;
+      max-width: 56px;
+      height: 6px;
+      border-radius: 999px;
+    }
+
+    .dist-count {
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dist-name {
+      color: var(--text-muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Long-press Memo Peek Overlay */
+    .peek-overlay {
+      position: fixed;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%) scale(0.94);
+      z-index: 80;
+      width: min(320px, calc(100vw - 40px));
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    .peek-overlay.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .peek-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .peek-sq {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .peek-text {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .peek-text.empty {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    @media (min-width: 720px) {
+      .heatmap-wrap { width: 100%; }
+      .month-labels { grid-template-columns: 28px repeat(var(--weeks, 53), minmax(0, 1fr)); }
+      .heatmap-body { grid-template-columns: 28px repeat(var(--weeks, 53), minmax(0, 1fr)); }
+      .dow-col { grid-template-rows: repeat(7, 1fr); }
+      .week-col { grid-template-rows: repeat(7, 1fr); }
+      .cell { width: 100%; height: auto; aspect-ratio: 1; }
+    }
+  </style>
+</head>
+<body data-palette="green">
+  <!-- First-run Stone + Color Picker (Stone is permanent once chosen!) -->
+  <div class="onboarding" id="stonePickerScreen" hidden>
+    <div class="onb-inner">
+      <div class="onb-head">
+        <h1 class="onb-title">이끼를 피울 돌을 골라 주세요</h1>
+        <p class="onb-sub">1년 동안 하루의 기분이 이 돌 위에 조용히 번져요.<br />한 번 고른 돌은 바꿀 수 없으니 신중하게 골라 주세요.</p>
+      </div>
+
+      <div class="stone-choices" id="stoneChoices"></div>
+
+      <div class="color-section">
+        <div class="color-label">
+          <span>돌 이름</span>
+          <span class="color-label-hint">3글자 이내 · 나중에 바꿀 수 없어요</span>
+        </div>
+        <input type="text" class="note-input" id="onbStoneNameInput" maxlength="3" placeholder="예: 돌멩이, 콩돌 (비우면 돌 종류 이름)" style="width:100%;" />
+      </div>
+
+      <div class="color-section">
+        <div class="color-label">
+          <span>이끼 색깔</span>
+          <span class="color-label-hint">밝을수록 아주좋음 · 어두울수록 아주별로</span>
+        </div>
+        <div class="palette-row" id="onbPaletteRow"></div>
+      </div>
+
+      <div id="onbStartWrap">
+        <p class="onb-warn">한 번 시작하면 돌 종류와 이름은 바꿀 수 없어요.</p>
+        <button type="button" class="btn-primary" id="askConfirmStoneBtn" style="margin-top:8px;">이 돌로 시작하기</button>
+      </div>
+
+      <div class="confirm-box" id="onbConfirmBox" hidden>
+        <p id="onbConfirmText">현무암으로 시작할까요? 한 번 정한 돌과 이름은 바꿀 수 없어요.</p>
+        <div class="confirm-btns">
+          <button type="button" class="btn-secondary" id="onbBackBtn">다시 고르기</button>
+          <button type="button" class="btn-primary" id="onbCommitBtn">시작하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color Change Modal -->
+  <div class="modal-backdrop" id="colorModal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="이끼 색깔 선택">
+      <h2 class="modal-title">이끼 색깔 고르기</h2>
+      <div class="palette-row" id="modalPaletteRow"></div>
+      <p class="onb-warn" style="text-align:left;font-weight:500;">가장 밝은 색이 아주좋음, 가장 어두운 색이 아주별로예요.</p>
+      <button type="button" class="btn-primary" id="closeColorModalBtn">닫기</button>
+    </div>
+  </div>
+
+  <main class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="year-nav" aria-label="연도 선택">
+          <button class="icon-btn" id="prevYearBtn" aria-label="이전 연도">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span class="year-label" id="yearLabel">2027</span>
+          <button class="icon-btn" id="nextYearBtn" aria-label="다음 연도">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <button type="button" class="color-chip" id="openColorBtn" aria-label="이끼 색깔 바꾸기">
+          <span class="color-dot"></span>
+          <span>이끼 색</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Living Stone Hero -->
+    <section class="stone-stage" aria-label="내 이끼 돌">
+      <div class="stone-stage-top">
+        <span><span class="stone-meta-name" id="heroStoneName">현무암</span> · <span id="heroStoneDesc">구멍이 송송 뚫린 화산석</span></span>
+        <div class="stage-right">
+          <button type="button" class="arrange-toggle" id="arrangeToggleBtn" aria-pressed="false">자동 배치</button>
+          <span class="coverage-pill" id="coveragePill">피복률 0%</span>
+        </div>
+      </div>
+      <div class="hero-svg-wrap" id="heroStoneWrap"></div>
+      <button type="button" class="caption-btn" id="captionBtn" aria-label="다음 메시지 보기">
+        <p class="stone-caption" id="stoneCaption">오늘의 기분을 기록하면 돌 위에 첫 이끼가 피어나요.</p>
+        <div class="caption-dots" id="captionDots" hidden></div>
+      </button>
+    </section>
+
+    <!-- Selected day mood picker -->
+    <section class="panel" aria-label="오늘의 기분 기록">
+      <div class="picker-top">
+        <div class="date-heading">
+          <span class="selected-date" id="selectedDateText">1월 1일 (금)</span>
+          <span class="badge-today" id="todayBadge">오늘</span>
+        </div>
+        <button class="btn-pill" id="jumpTodayBtn" type="button">오늘로</button>
+      </div>
+
+      <div class="mood-grid" id="moodButtons">
+        <button class="mood-btn" data-mood="5" type="button">
+          <span class="mood-swatch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/><path d="M7.5 14a5.2 5.2 0 0 0 9 0"/></svg>
+          </span>
+          <span class="mood-name">아주좋음</span>
+        </button>
+        <button class="mood-btn" data-mood="4" type="button">
+          <span class="mood-swatch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/><path d="M8.5 14.5a4.2 4.2 0 0 0 7 0"/></svg>
+          </span>
+          <span class="mood-name">좋음</span>
+        </button>
+        <button class="mood-btn" data-mood="3" type="button">
+          <span class="mood-swatch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/><path d="M8.5 15h7"/></svg>
+          </span>
+          <span class="mood-name">보통</span>
+        </button>
+        <button class="mood-btn" data-mood="2" type="button">
+          <span class="mood-swatch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/><path d="M8.5 16a4.2 4.2 0 0 1 7 0"/></svg>
+          </span>
+          <span class="mood-name">별로</span>
+        </button>
+        <button class="mood-btn" data-mood="1" type="button">
+          <span class="mood-swatch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 8.5l2 2M10 8.5l-2 2M14 8.5l2 2M16 8.5l-2 2"/><path d="M7.5 16.5a5.2 5.2 0 0 1 9 0"/></svg>
+          </span>
+          <span class="mood-name">아주별로</span>
+        </button>
+      </div>
+
+      <div class="note-row">
+        <input type="text" class="note-input" id="noteInput" maxlength="80" placeholder="오늘 기분 이유 한 줄 메모 (선택)" />
+        <button type="button" class="btn-clear" id="clearDayBtn" hidden>지우기</button>
+      </div>
+      <div class="save-hint" id="saveHint" aria-live="polite">이끼가 저장됐어요</div>
+    </section>
+
+    <!-- Summary stats -->
+    <section class="stats-row" aria-label="기록 요약">
+      <div class="stat-card">
+        <span class="stat-label">이끼 핀 날</span>
+        <span class="stat-val" id="statTotal">0</span>
+        <span class="stat-sub" id="statYearDays">/ 365일</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">연속 기록</span>
+        <span class="stat-val" id="statStreak">0</span>
+        <span class="stat-sub">일째</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">가장 많은 기분</span>
+        <span class="stat-val text-val" id="statTop">-</span>
+        <span class="stat-sub" id="statTopSub">아직 기록 전</span>
+      </div>
+    </section>
+
+    <!-- Year contribution graph / Month view -->
+    <section class="panel" aria-label="기분 이끼 달력">
+      <div class="graph-header">
+        <h2 class="graph-title" id="graphTitle">2027년 이끼 기록</h2>
+        <div class="seg" role="tablist" aria-label="보기 전환">
+          <button type="button" id="viewYearBtn" class="active" role="tab" aria-selected="true">1년 이끼</button>
+          <button type="button" id="viewMonthBtn" role="tab" aria-selected="false">월별</button>
+        </div>
+      </div>
+
+      <div class="heatmap-section" id="heatmapSection">
+        <div class="heatmap-scroll">
+          <div class="heatmap-wrap" id="heatmapWrap">
+            <div class="month-labels" id="monthLabels"></div>
+            <div class="heatmap-body" id="heatmapBody"></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span>탭하면 고르기 · 꾹 누르면 메모 미리보기</span>
+          <div class="legend-scale" aria-label="기분 색상 범례">
+            <span>아주별로</span>
+            <span class="legend-box" style="background:var(--c-1)"></span>
+            <span class="legend-box" style="background:var(--c-2)"></span>
+            <span class="legend-box" style="background:var(--c-3)"></span>
+            <span class="legend-box" style="background:var(--c-4)"></span>
+            <span class="legend-box" style="background:var(--c-5)"></span>
+            <span>아주좋음</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="month-cal" id="monthSection" hidden>
+        <div class="cal-nav">
+          <button class="icon-btn" id="prevMonthBtn" aria-label="이전 달">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span class="cal-month-title" id="calMonthTitle">2027년 1월</span>
+          <button class="icon-btn" id="nextMonthBtn" aria-label="다음 달">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="cal-dow">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </section>
+
+    <!-- Distribution -->
+    <section class="panel" aria-label="기분 분포">
+      <h2 class="graph-title">기분 분포</h2>
+      <div class="dist-bar" id="distBar"></div>
+      <div class="dist-list" id="distList"></div>
+    </section>
+  </main>
+
+  <!-- Long-press memo peek -->
+  <div class="peek-overlay" id="peekOverlay" role="status" aria-live="polite">
+    <div class="peek-meta">
+      <span class="peek-sq" id="peekSq"></span>
+      <span id="peekDate">1월 1일 (금)</span>
+      <span>·</span>
+      <span id="peekMood">기록 없음</span>
+    </div>
+    <p class="peek-text" id="peekText"></p>
+  </div>
+
+  <script>
+    (function () {
+      const MOOD_META = {
+        5: { label: "아주좋음", color: "var(--c-5)" },
+        4: { label: "좋음", color: "var(--c-4)" },
+        3: { label: "보통", color: "var(--c-3)" },
+        2: { label: "별로", color: "var(--c-2)" },
+        1: { label: "아주별로", color: "var(--c-1)" }
+      };
+
+      const PALETTES = [
+        { id: "green",  name: "숲 초록", swatches: ["#183d23", "#308a48", "#7be694"] },
+        { id: "teal",   name: "청록",    swatches: ["#143938", "#2a8580", "#7ee6e0"] },
+        { id: "blue",   name: "바다 파랑", swatches: ["#182f4f", "#326bb5", "#8bc0ff"] },
+        { id: "purple", name: "보라",    swatches: ["#301d4d", "#6f44b0", "#c6a5f7"] },
+        { id: "rose",   name: "로즈",    swatches: ["#471d2b", "#a33d5f", "#f59bb7"] }
+      ];
+
+      const STONES = [
+        {
+          id: "basalt",
+          name: "현무암",
+          desc: "구멍이 송송 뚫린 화산석",
+          bodyTop: "#5a6066", bodyMid: "#43484d", bodyBot: "#2b2f33",
+          path: "M46 146 C38 112 52 72 94 58 C128 46 176 42 214 56 C252 70 278 102 272 138 C268 162 246 178 208 182 C158 188 106 184 72 174 C52 168 48 158 46 146 Z",
+          highlight: "M90 66 C126 52 174 50 208 62 C188 76 130 78 86 80 Z",
+          texture: "pits"
+        },
+        {
+          id: "granite",
+          name: "화강암",
+          desc: "단단하고 맑은 산속 바위",
+          bodyTop: "#cfd4d6", bodyMid: "#adb4b8", bodyBot: "#7e868b",
+          path: "M42 142 C46 104 68 68 108 54 C144 41 196 44 232 62 C264 78 282 114 274 148 C268 172 242 182 198 184 C144 186 92 182 62 170 C44 163 40 154 42 142 Z",
+          highlight: "M104 62 C142 49 186 52 218 66 C190 80 132 82 96 78 Z",
+          texture: "speckle"
+        },
+        {
+          id: "pebble",
+          name: "조약돌",
+          desc: "강물에 둥글게 깎인 온돌",
+          bodyTop: "#e3dcd0", bodyMid: "#c8bead", bodyBot: "#9b907f",
+          path: "M44 134 C44 90 92 58 160 56 C228 54 276 88 276 132 C276 172 228 188 160 186 C92 184 44 170 44 134 Z",
+          highlight: "M82 88 C118 66 184 62 222 82 C192 98 122 102 82 88 Z",
+          texture: "smooth"
+        },
+        {
+          id: "sandstone",
+          name: "사암",
+          desc: "따뜻한 결이 쌓인 흙빛 돌",
+          bodyTop: "#d9b795", bodyMid: "#bf9772", bodyBot: "#8c694a",
+          path: "M48 150 C42 118 60 80 100 62 C136 46 188 50 226 66 C260 80 278 112 272 146 C268 170 242 182 198 184 C144 186 86 184 60 174 C50 170 49 160 48 150 Z",
+          highlight: "M96 68 C134 54 182 56 218 70 C190 84 128 86 92 80 Z",
+          texture: "strata"
+        },
+        {
+          id: "slate",
+          name: "청돌",
+          desc: "차분한 푸른빛 계곡 납작돌",
+          bodyTop: "#8da2ab", bodyMid: "#667d87", bodyBot: "#40535c",
+          path: "M38 144 C40 112 64 82 112 68 C156 54 210 56 248 76 C276 92 284 122 274 150 C264 174 232 184 182 185 C124 186 72 182 48 168 C38 162 37 154 38 144 Z",
+          highlight: "M88 80 C134 64 192 64 236 82 C202 98 134 100 84 94 Z",
+          texture: "facets"
+        }
+      ];
+
+      const DOW_KO = ["일", "월", "화", "수", "목", "금", "토"];
+      const KEY_PREFIX = "mood:";
+      const STONE_KEY = "stone";
+      const STONE_NAME_KEY = "stone_name";
+      const COLOR_KEY = "moss_color";
+      const ARRANGE_KEY = "moss_arrange";
+
+      function getArrangeMode() {
+        return localStorage.getItem(ARRANGE_KEY) === "manual" ? "manual" : "auto";
+      }
+
+      function getSavedStoneName(stone) {
+        const n = (localStorage.getItem(STONE_NAME_KEY) || "").trim();
+        return n || stone.name;
+      }
+
+      function eunNeun(word) {
+        if (!word) return "은";
+        const code = word.charCodeAt(word.length - 1);
+        if (code < 0xac00 || code > 0xd7a3) return "은";
+        return (code - 0xac00) % 28 > 0 ? "은" : "는";
+      }
+
+      function euroRo(word) {
+        if (!word) return "으로";
+        const code = word.charCodeAt(word.length - 1);
+        if (code < 0xac00 || code > 0xd7a3) return "으로";
+        const jong = (code - 0xac00) % 28;
+        return (jong === 0 || jong === 8) ? "로" : "으로";
+      }
+
+      function hash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0) / 4294967295;
+      }
+
+      const MOSS_ANCHORS = [
+        [152, 74, 15], [126, 80, 14], [182, 82, 14], [104, 96, 13], [210, 94, 14],
+        [140, 98, 16], [168, 96, 15], [120, 114, 15], [194, 112, 15], [156, 116, 17],
+        [88, 116, 13], [228, 114, 13], [108, 134, 15], [142, 136, 16], [176, 134, 16],
+        [212, 134, 14], [78, 140, 12], [242, 138, 12], [124, 154, 14], [160, 154, 15],
+        [194, 152, 14], [96, 154, 12], [226, 152, 12], [142, 70, 11], [172, 70, 12],
+        [114, 86, 12], [198, 84, 12], [130, 126, 13], [166, 124, 13], [202, 124, 12],
+        [98, 108, 11], [222, 104, 11], [150, 144, 13], [182, 144, 13], [116, 144, 12],
+        [214, 144, 11], [86, 128, 11], [234, 126, 11], [136, 162, 11], [176, 162, 11]
+      ];
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+      function fmtDate(d) {
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      }
+      function parseDate(s) {
+        const p = s.split("-").map(Number);
+        return new Date(p[0], p[1] - 1, p[2]);
+      }
+      function isLeap(y) {
+        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      }
+
+      const now = new Date();
+      const TODAY_STR = fmtDate(now);
+      let currentYear = now.getFullYear();
+      let selectedDate = TODAY_STR;
+      let calMonth = now.getMonth();
+      let activeView = sessionStorage.getItem("mood_view") || "year";
+      let noteTimer = null;
+      let lastPaintedDate = null;
+
+      // Rotating caption state
+      let captionMessages = [];
+      let captionIndex = 0;
+      let captionTimer = null;
+      let captionKey = "";
+
+      function getSavedStoneId() { return localStorage.getItem(STONE_KEY) || ""; }
+      function getSavedPalette() {
+        const p = localStorage.getItem(COLOR_KEY) || "green";
+        return PALETTES.some((x) => x.id === p) ? p : "green";
+      }
+      function applyPalette(id) {
+        document.body.setAttribute("data-palette", id);
+      }
+      function getStone(id) { return STONES.find((s) => s.id === id) || STONES[0]; }
+
+      function buildTextureSVG(stone) {
+        if (stone.texture === "pits") {
+          return `<g fill="#1c2024" opacity="0.34">
+            <ellipse cx="98" cy="112" rx="4.5" ry="3.2"/><ellipse cx="136" cy="96" rx="3.4" ry="2.5"/>
+            <ellipse cx="174" cy="122" rx="5" ry="3.5"/><ellipse cx="212" cy="108" rx="4" ry="2.8"/>
+            <ellipse cx="118" cy="148" rx="4.2" ry="2.7"/><ellipse cx="196" cy="150" rx="3.6" ry="2.6"/>
+            <ellipse cx="152" cy="156" rx="3" ry="2.2"/><ellipse cx="238" cy="134" rx="3.8" ry="2.4"/>
+            <ellipse cx="78" cy="138" rx="3.2" ry="2.2"/><ellipse cx="162" cy="78" rx="3" ry="2"/>
+            <ellipse cx="192" cy="84" rx="2.6" ry="2"/><ellipse cx="122" cy="126" rx="2.8" ry="2"/>
+          </g>`;
+        }
+        if (stone.texture === "speckle") {
+          return `<g fill="#424a4f" opacity="0.28">
+            <circle cx="94" cy="106" r="2"/><circle cx="112" cy="124" r="1.6"/><circle cx="134" cy="88" r="2.2"/>
+            <circle cx="148" cy="138" r="1.8"/><circle cx="166" cy="104" r="2"/><circle cx="182" cy="152" r="2.1"/>
+            <circle cx="204" cy="92" r="1.8"/><circle cx="222" cy="128" r="2.2"/><circle cx="242" cy="114" r="1.5"/>
+            <circle cx="84" cy="144" r="1.7"/><circle cx="124" cy="160" r="1.5"/><circle cx="230" cy="152" r="1.8"/>
+          </g>
+          <g fill="#ffffff" opacity="0.32">
+            <circle cx="106" cy="94" r="1.6"/><circle cx="156" cy="126" r="1.8"/><circle cx="194" cy="112" r="1.6"/>
+            <circle cx="216" cy="144" r="1.5"/><circle cx="140" cy="112" r="1.4"/><circle cx="176" cy="78" r="1.6"/>
+          </g>`;
+        }
+        if (stone.texture === "strata") {
+          return `<g fill="none" stroke="#7d593b" stroke-width="2" stroke-linecap="round" opacity="0.26">
+            <path d="M58 122 C110 112 190 116 260 128"/>
+            <path d="M52 146 C118 136 196 142 266 152"/>
+            <path d="M84 96 C136 88 188 90 236 98"/>
+          </g>`;
+        }
+        if (stone.texture === "facets") {
+          return `<g fill="none" stroke="#2d3c44" stroke-width="1.5" opacity="0.26">
+            <path d="M74 114 L148 128 L242 108"/>
+            <path d="M148 128 L166 178"/>
+          </g>
+          <path d="M88 158 C134 152 204 154 252 144" fill="none" stroke="#b9d0d9" stroke-width="1.6" opacity="0.3"/>`;
+        }
+        return `<ellipse cx="148" cy="108" rx="46" ry="18" fill="#ffffff" opacity="0.16"/>`;
+      }
+
+      function renderStoneSVG(stone, entries, isPreview, arrangeMode) {
+        const uid = "st-" + stone.id + (isPreview ? "-p" : "-h");
+        const gradId = uid + "-grad";
+        const clipId = uid + "-clip";
+
+        let mossMarkup = "";
+        if (isPreview) {
+          mossMarkup = `<g opacity="0.95">
+            <circle cx="136" cy="78" r="11" fill="var(--c-5)"/>
+            <circle cx="152" cy="74" r="13" fill="var(--c-4)"/>
+            <circle cx="168" cy="80" r="10" fill="var(--c-5)"/>
+            <circle cx="144" cy="86" r="9" fill="var(--c-3)"/>
+            <circle cx="196" cy="96" r="8" fill="var(--c-2)"/>
+          </g>`;
+        } else if (entries) {
+          const isManual = arrangeMode === "manual";
+          const dates = Object.keys(entries).filter((ds) => entries[ds].m >= 1).sort();
+          dates.forEach((ds, idx) => {
+            const e = entries[ds];
+            const color = MOOD_META[e.m].color;
+            let cx, cy, r;
+            if (isManual && typeof e.x === "number" && typeof e.y === "number") {
+              cx = e.x;
+              cy = e.y;
+              r = idx < MOSS_ANCHORS.length
+                ? MOSS_ANCHORS[idx][2] * (0.85 + hash(ds + "r") * 0.35)
+                : 6 + hash(ds + "ar") * 7;
+            } else if (idx < MOSS_ANCHORS.length) {
+              const a = MOSS_ANCHORS[idx];
+              cx = a[0] + (hash(ds + "x") - 0.5) * 10;
+              cy = a[1] + (hash(ds + "y") - 0.5) * 8;
+              r = a[2] * (0.85 + hash(ds + "r") * 0.35);
+            } else {
+              cx = 76 + hash(ds + "ax") * 168;
+              cy = 70 + hash(ds + "ay") * 96;
+              r = 6 + hash(ds + "ar") * 7;
+            }
+            const animateClass = ds === lastPaintedDate ? " moss-bloom" : "";
+            const dragClass = isManual ? " draggable" : "";
+            const subDX = (hash(ds + "sx") - 0.5) * r * 1.1;
+            const subDY = (hash(ds + "sy") - 0.5) * r * 0.9;
+            mossMarkup += `<g class="moss-tuft${dragClass}${animateClass}" data-date="${ds}" data-cx="${cx.toFixed(1)}" data-cy="${cy.toFixed(1)}" data-r="${r.toFixed(1)}" data-sdx="${subDX.toFixed(1)}" data-sdy="${subDY.toFixed(1)}">
+              <circle class="m-main" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" opacity="0.95"/>
+              <circle class="m-sub" cx="${(cx + subDX).toFixed(1)}" cy="${(cy + subDY).toFixed(1)}" r="${(r * 0.62).toFixed(1)}" fill="${color}" opacity="0.88"/>
+              <circle class="m-hi" cx="${(cx - r * 0.28).toFixed(1)}" cy="${(cy - r * 0.28).toFixed(1)}" r="${(r * 0.28).toFixed(1)}" fill="#ffffff" opacity="0.16"/>
+            </g>`;
+          });
+        }
+
+        return `<svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${stone.name} 이끼 돌">
+          <defs>
+            <linearGradient id="${gradId}" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="${stone.bodyTop}"/>
+              <stop offset="52%" stop-color="${stone.bodyMid}"/>
+              <stop offset="100%" stop-color="${stone.bodyBot}"/>
+            </linearGradient>
+            <clipPath id="${clipId}">
+              <path d="${stone.path}"/>
+            </clipPath>
+          </defs>
+          <ellipse cx="160" cy="186" rx="112" ry="13" fill="var(--stone-shadow)"/>
+          <path d="${stone.path}" fill="url(#${gradId})"/>
+          <g clip-path="url(#${clipId})">
+            <path d="${stone.highlight}" fill="#ffffff" opacity="0.2"/>
+            ${buildTextureSVG(stone)}
+            ${mossMarkup}
+          </g>
+        </svg>`;
+      }
+
+      // Data helpers (preserve custom moss x, y position when updating mood/note)
+      function readDay(dateStr) {
+        const raw = localStorage.getItem(KEY_PREFIX + dateStr);
+        if (!raw) return null;
+        try {
+          const obj = JSON.parse(raw);
+          if (obj && typeof obj === "object") {
+            const out = { m: Number(obj.m) || 0, n: typeof obj.n === "string" ? obj.n : "" };
+            if (typeof obj.x === "number" && typeof obj.y === "number") {
+              out.x = obj.x;
+              out.y = obj.y;
+            }
+            return out;
+          }
+        } catch (e) {
+          const n = Number(raw);
+          if (n >= 1 && n <= 5) return { m: n, n: "" };
+        }
+        return null;
+      }
+
+      function writeDay(dateStr, mood, note, pos) {
+        const existing = readDay(dateStr);
+        const cleanNote = (note || "").trim();
+        if (!mood && !cleanNote) {
+          localStorage.removeItem(KEY_PREFIX + dateStr);
+        } else {
+          const payload = { m: mood || 0, n: cleanNote };
+          const x = pos && typeof pos.x === "number" ? pos.x : (existing && typeof existing.x === "number" ? existing.x : null);
+          const y = pos && typeof pos.y === "number" ? pos.y : (existing && typeof existing.y === "number" ? existing.y : null);
+          if (x !== null && y !== null) {
+            payload.x = Math.round(x * 10) / 10;
+            payload.y = Math.round(y * 10) / 10;
+          }
+          localStorage.setItem(KEY_PREFIX + dateStr, JSON.stringify(payload));
+        }
+        showSaved();
+      }
+
+      let saveHintTimer = null;
+      function showSaved() {
+        const el = document.getElementById("saveHint");
+        el.classList.add("show");
+        clearTimeout(saveHintTimer);
+        saveHintTimer = setTimeout(() => el.classList.remove("show"), 1100);
+      }
+
+      function getYearEntries(year) {
+        const map = {};
+        const prefix = KEY_PREFIX + year + "-";
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(prefix)) {
+            const ds = k.slice(KEY_PREFIX.length);
+            const data = readDay(ds);
+            if (data && (data.m >= 1 || data.n)) {
+              map[ds] = data;
+            }
+          }
+        }
+        return map;
+      }
+
+      // Build mood-aware encouragement line based on average
+      function getAdviceLine(avg) {
+        if (avg >= 4.2) return "이 좋은 기분 오래가길 바라요. 오늘 정말 맑네요!";
+        if (avg >= 3.4) return "기분 좋은 날들이 차곡차곡 쌓이고 있어요.";
+        if (avg >= 2.6) return "무난한 날들도 소중해요. 잠깐 바람 쐬는 건 어때요?";
+        if (avg >= 1.8) return "오늘도 고생했어요. 가볍게 산책하는 건 어때요?";
+        return "오늘도 고생했어요. 따뜻한 차 한 잔과 푹 쉬어요.";
+      }
+
+      function buildCaptionMessages(stone, moodCount, avgMood) {
+        if (moodCount === 0) {
+          return ["오늘의 기분을 기록하면 돌 위에 첫 이끼가 피어나요."];
+        }
+        let progressLine;
+        if (moodCount < 7) {
+          progressLine = "작은 이끼가 " + moodCount + "군데 자리 잡았어요. 천천히 번지는 중이에요.";
+        } else if (moodCount < 30) {
+          progressLine = moodCount + "일째 이끼가 차분하게 돌 위를 덮어 가고 있어요.";
+        } else {
+          progressLine = currentYear + "년의 " + moodCount + "일이 이 돌 위에 고스란히 쌓였어요.";
+        }
+        const happyPct = Math.round((avgMood / 5) * 100);
+        const sName = getSavedStoneName(stone);
+        const happyLine = "내 " + sName + eunNeun(sName) + " 지금 행복 " + happyPct + "%예요.";
+        const adviceLine = getAdviceLine(avgMood);
+        return [progressLine, happyLine, adviceLine];
+      }
+
+      function renderCaptionDots() {
+        const dots = document.getElementById("captionDots");
+        if (captionMessages.length <= 1) {
+          dots.hidden = true;
+          return;
+        }
+        dots.hidden = false;
+        dots.innerHTML = "";
+        captionMessages.forEach((_, idx) => {
+          const d = document.createElement("span");
+          d.className = "caption-dot" + (idx === captionIndex ? " active" : "");
+          dots.appendChild(d);
+        });
+      }
+
+      function showCaption(idx, animate) {
+        const el = document.getElementById("stoneCaption");
+        captionIndex = idx % captionMessages.length;
+        if (!animate) {
+          el.textContent = captionMessages[captionIndex];
+          el.classList.remove("fading");
+          renderCaptionDots();
+          return;
+        }
+        el.classList.add("fading");
+        setTimeout(() => {
+          el.textContent = captionMessages[captionIndex];
+          el.classList.remove("fading");
+          renderCaptionDots();
+        }, 200);
+      }
+
+      function restartCaptionTimer() {
+        clearInterval(captionTimer);
+        if (captionMessages.length <= 1) return;
+        captionTimer = setInterval(() => {
+          showCaption(captionIndex + 1, true);
+        }, 4000);
+      }
+
+      document.getElementById("captionBtn").addEventListener("click", () => {
+        if (captionMessages.length <= 1) return;
+        showCaption(captionIndex + 1, true);
+        restartCaptionTimer();
+      });
+
+      // Palette picker builder
+      function renderPaletteButtons(containerId, selectedId, onPick) {
+        const row = document.getElementById(containerId);
+        row.innerHTML = "";
+        PALETTES.forEach((pal) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "palette-btn" + (pal.id === selectedId ? " selected" : "");
+          btn.innerHTML =
+            `<span class="palette-dots">` +
+              pal.swatches.map((hex) => `<span style="background:${hex}"></span>`).join("") +
+            `</span>` +
+            `<span class="palette-name">${pal.name}</span>`;
+          btn.addEventListener("click", () => onPick(pal.id));
+          row.appendChild(btn);
+        });
+      }
+
+      // First-run Onboarding (Stone is permanent!)
+      let pendingStoneId = "basalt";
+      let pendingPalette = getSavedPalette();
+
+      function renderOnboarding() {
+        const list = document.getElementById("stoneChoices");
+        list.innerHTML = "";
+        STONES.forEach((stone) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "stone-card" + (stone.id === pendingStoneId ? " selected" : "");
+          btn.innerHTML =
+            renderStoneSVG(stone, null, true) +
+            `<span class="stone-card-name">${stone.name}</span>` +
+            `<span class="stone-card-desc">${stone.desc}</span>`;
+          btn.addEventListener("click", () => {
+            pendingStoneId = stone.id;
+            list.querySelectorAll(".stone-card").forEach((c) => c.classList.remove("selected"));
+            btn.classList.add("selected");
+          });
+          list.appendChild(btn);
+        });
+
+        renderPaletteButtons("onbPaletteRow", pendingPalette, (pid) => {
+          pendingPalette = pid;
+          applyPalette(pid);
+          renderOnboarding();
+        });
+      }
+
+      function getPendingStoneName() {
+        const raw = (document.getElementById("onbStoneNameInput").value || "").trim().slice(0, 3);
+        return raw || getStone(pendingStoneId).name;
+      }
+
+      function openOnboarding() {
+        pendingStoneId = "basalt";
+        pendingPalette = getSavedPalette();
+        applyPalette(pendingPalette);
+        document.getElementById("onbStoneNameInput").value = "";
+        document.getElementById("onbStartWrap").hidden = false;
+        document.getElementById("onbConfirmBox").hidden = true;
+        renderOnboarding();
+        document.getElementById("stonePickerScreen").hidden = false;
+      }
+
+      document.getElementById("askConfirmStoneBtn").addEventListener("click", () => {
+        const st = getStone(pendingStoneId);
+        const nm = getPendingStoneName();
+        const label = nm === st.name ? nm : "'" + nm + "'(" + st.name + ")";
+        document.getElementById("onbConfirmText").textContent =
+          label + euroRo(nm === st.name ? nm : st.name) + " 시작할까요? 한 번 정한 돌과 이름은 바꿀 수 없어요.";
+        document.getElementById("onbStartWrap").hidden = true;
+        document.getElementById("onbConfirmBox").hidden = false;
+      });
+
+      document.getElementById("onbBackBtn").addEventListener("click", () => {
+        document.getElementById("onbStartWrap").hidden = false;
+        document.getElementById("onbConfirmBox").hidden = true;
+      });
+
+      document.getElementById("onbCommitBtn").addEventListener("click", () => {
+        localStorage.setItem(STONE_KEY, pendingStoneId);
+        localStorage.setItem(STONE_NAME_KEY, getPendingStoneName());
+        localStorage.setItem(COLOR_KEY, pendingPalette);
+        applyPalette(pendingPalette);
+        document.getElementById("stonePickerScreen").hidden = true;
+        renderAll();
+      });
+
+      // Color modal in main app
+      function renderModalPalettes() {
+        renderPaletteButtons("modalPaletteRow", getSavedPalette(), (pid) => {
+          localStorage.setItem(COLOR_KEY, pid);
+          applyPalette(pid);
+          renderModalPalettes();
+          renderAll();
+        });
+      }
+
+      document.getElementById("openColorBtn").addEventListener("click", () => {
+        renderModalPalettes();
+        document.getElementById("colorModal").hidden = false;
+      });
+
+      document.getElementById("closeColorModalBtn").addEventListener("click", () => {
+        document.getElementById("colorModal").hidden = true;
+      });
+
+      document.getElementById("colorModal").addEventListener("click", (e) => {
+        if (e.target.id === "colorModal") {
+          document.getElementById("colorModal").hidden = true;
+        }
+      });
+
+      function bindMossDrag(wrap) {
+        const svg = wrap.querySelector("svg");
+        if (!svg) return;
+        const tufts = svg.querySelectorAll(".moss-tuft");
+        if (!tufts.length) return;
+
+        function toSvgPoint(clientX, clientY) {
+          const pt = svg.createSVGPoint();
+          pt.x = clientX;
+          pt.y = clientY;
+          const ctm = svg.getScreenCTM();
+          if (!ctm) return { x: 160, y: 120 };
+          const loc = pt.matrixTransform(ctm.inverse());
+          return {
+            x: Math.max(58, Math.min(262, loc.x)),
+            y: Math.max(58, Math.min(176, loc.y))
+          };
+        }
+
+        tufts.forEach((g) => {
+          let dragging = false;
+          let offX = 0, offY = 0;
+          let lastX = Number(g.dataset.cx);
+          let lastY = Number(g.dataset.cy);
+          const r = Number(g.dataset.r);
+          const sdx = Number(g.dataset.sdx);
+          const sdy = Number(g.dataset.sdy);
+          const ds = g.dataset.date;
+          const mMain = g.querySelector(".m-main");
+          const mSub = g.querySelector(".m-sub");
+          const mHi = g.querySelector(".m-hi");
+
+          g.addEventListener("pointerdown", (ev) => {
+            ev.stopPropagation();
+            dragging = true;
+            g.classList.add("dragging");
+            g.parentNode.appendChild(g); // lift to front while staying clipped to the stone
+            const p = toSvgPoint(ev.clientX, ev.clientY);
+            offX = lastX - p.x;
+            offY = lastY - p.y;
+            if (g.setPointerCapture) {
+              try { g.setPointerCapture(ev.pointerId); } catch (e) {}
+            }
+          });
+
+          g.addEventListener("pointermove", (ev) => {
+            if (!dragging) return;
+            ev.preventDefault();
+            const p = toSvgPoint(ev.clientX, ev.clientY);
+            lastX = Math.max(58, Math.min(262, p.x + offX));
+            lastY = Math.max(58, Math.min(176, p.y + offY));
+            mMain.setAttribute("cx", lastX.toFixed(1));
+            mMain.setAttribute("cy", lastY.toFixed(1));
+            mSub.setAttribute("cx", (lastX + sdx).toFixed(1));
+            mSub.setAttribute("cy", (lastY + sdy).toFixed(1));
+            mHi.setAttribute("cx", (lastX - r * 0.28).toFixed(1));
+            mHi.setAttribute("cy", (lastY - r * 0.28).toFixed(1));
+          });
+
+          function finishDrag() {
+            if (!dragging) return;
+            dragging = false;
+            g.classList.remove("dragging");
+            g.dataset.cx = lastX.toFixed(1);
+            g.dataset.cy = lastY.toFixed(1);
+            const cur = readDay(ds);
+            if (cur && cur.m >= 1) {
+              writeDay(ds, cur.m, cur.n, { x: lastX, y: lastY });
+            }
+          }
+
+          g.addEventListener("pointerup", finishDrag);
+          g.addEventListener("pointercancel", finishDrag);
+        });
+      }
+
+      document.getElementById("arrangeToggleBtn").addEventListener("click", () => {
+        const next = getArrangeMode() === "manual" ? "auto" : "manual";
+        localStorage.setItem(ARRANGE_KEY, next);
+        renderAll();
+      });
+
+      // Render Hero Stone
+      function renderHero(entries) {
+        const stone = getStone(getSavedStoneId());
+        const stoneName = getSavedStoneName(stone);
+        const mode = getArrangeMode();
+        const isManual = mode === "manual";
+        document.getElementById("heroStoneName").textContent = stoneName;
+        document.getElementById("heroStoneDesc").textContent =
+          stoneName === stone.name ? stone.desc : stone.name + " · " + stone.desc;
+        const toggleBtn = document.getElementById("arrangeToggleBtn");
+        toggleBtn.textContent = isManual ? "직접 옮기기" : "자동 배치";
+        toggleBtn.classList.toggle("manual", isManual);
+        toggleBtn.setAttribute("aria-pressed", String(isManual));
+
+        const wrap = document.getElementById("heroStoneWrap");
+        wrap.innerHTML = renderStoneSVG(stone, entries, false, mode);
+        if (isManual) {
+          bindMossDrag(wrap);
+        }
+
+        const moodEntries = Object.values(entries).filter((e) => e.m >= 1);
+        const moodCount = moodEntries.length;
+        const yearDays = isLeap(currentYear) ? 366 : 365;
+        const pct = Math.round((moodCount / yearDays) * 100);
+        document.getElementById("coveragePill").textContent = "피복률 " + pct + "%";
+
+        const avgMood = moodCount > 0
+          ? moodEntries.reduce((sum, e) => sum + e.m, 0) / moodCount
+          : 0;
+
+        const nextMessages = buildCaptionMessages(stone, moodCount, avgMood);
+        const nextKey = nextMessages.join("||");
+        if (nextKey !== captionKey) {
+          captionMessages = nextMessages;
+          captionKey = nextKey;
+          captionIndex = 0;
+          showCaption(0, false);
+          restartCaptionTimer();
+        }
+      }
+
+      function renderPicker() {
+        const d = parseDate(selectedDate);
+        document.getElementById("selectedDateText").textContent =
+          (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOW_KO[d.getDay()] + ")";
+        document.getElementById("todayBadge").style.display = selectedDate === TODAY_STR ? "inline-flex" : "none";
+
+        const data = readDay(selectedDate);
+        const mood = data ? data.m : 0;
+        const note = data ? data.n : "";
+
+        document.querySelectorAll(".mood-btn").forEach((btn) => {
+          btn.classList.toggle("selected", Number(btn.dataset.mood) === mood);
+        });
+        const noteInput = document.getElementById("noteInput");
+        if (document.activeElement !== noteInput) {
+          noteInput.value = note;
+        }
+        document.getElementById("clearDayBtn").hidden = !data;
+      }
+
+      // Long-press peek helpers
+      let peekTimer = null;
+      let peekActive = false;
+      let suppressClick = false;
+      let startX = 0, startY = 0;
+
+      function showPeek(ds) {
+        const d = parseDate(ds);
+        const e = readDay(ds);
+        document.getElementById("peekDate").textContent =
+          (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOW_KO[d.getDay()] + ")";
+        const sq = document.getElementById("peekSq");
+        const moodEl = document.getElementById("peekMood");
+        const textEl = document.getElementById("peekText");
+        if (e && e.m >= 1 && e.m <= 5) {
+          sq.style.background = MOOD_META[e.m].color;
+          moodEl.textContent = MOOD_META[e.m].label;
+        } else {
+          sq.style.background = "var(--c-0)";
+          moodEl.textContent = "기록 없음";
+        }
+        if (e && e.n) {
+          textEl.textContent = e.n;
+          textEl.classList.remove("empty");
+        } else {
+          textEl.textContent = "남긴 메모가 없어요.";
+          textEl.classList.add("empty");
+        }
+        document.getElementById("peekOverlay").classList.add("show");
+        peekActive = true;
+      }
+
+      function hidePeek() {
+        clearTimeout(peekTimer);
+        peekTimer = null;
+        if (peekActive) {
+          document.getElementById("peekOverlay").classList.remove("show");
+          peekActive = false;
+          setTimeout(() => { suppressClick = false; }, 120);
+        }
+      }
+
+      function bindCellPress(btn, ds, onTap) {
+        btn.addEventListener("pointerdown", (ev) => {
+          startX = ev.clientX;
+          startY = ev.clientY;
+          suppressClick = false;
+          clearTimeout(peekTimer);
+          peekTimer = setTimeout(() => {
+            suppressClick = true;
+            showPeek(ds);
+          }, 260);
+        });
+        btn.addEventListener("pointermove", (ev) => {
+          if (peekTimer && (Math.abs(ev.clientX - startX) > 8 || Math.abs(ev.clientY - startY) > 8)) {
+            clearTimeout(peekTimer);
+            peekTimer = null;
+          }
+        });
+        btn.addEventListener("pointerup", hidePeek);
+        btn.addEventListener("pointercancel", hidePeek);
+        btn.addEventListener("pointerleave", hidePeek);
+        btn.addEventListener("contextmenu", (ev) => ev.preventDefault());
+        btn.addEventListener("click", (ev) => {
+          if (suppressClick) {
+            ev.preventDefault();
+            suppressClick = false;
+            return;
+          }
+          onTap();
+        });
+      }
+
+      document.addEventListener("pointerup", hidePeek);
+      document.addEventListener("pointercancel", hidePeek);
+
+      function renderHeatmap(entries) {
+        const start = new Date(currentYear, 0, 1);
+        const end = new Date(currentYear, 11, 31);
+        const cursor = new Date(currentYear, 0, 1 - start.getDay());
+
+        const weeks = [];
+        while (cursor <= end || cursor.getDay() !== 0) {
+          const col = [];
+          for (let r = 0; r < 7; r++) {
+            col.push(new Date(cursor));
+            cursor.setDate(cursor.getDate() + 1);
+          }
+          weeks.push(col);
+          if (cursor > end && cursor.getDay() === 0) break;
+        }
+
+        document.getElementById("heatmapWrap").style.setProperty("--weeks", weeks.length);
+
+        const ml = document.getElementById("monthLabels");
+        ml.innerHTML = "";
+        ml.appendChild(document.createElement("div"));
+        let lastMonth = -1;
+        weeks.forEach((col) => {
+          const span = document.createElement("div");
+          span.className = "month-lbl";
+          const firstInYear = col.find((d) => d.getFullYear() === currentYear && d.getDate() === 1);
+          if (firstInYear) {
+            span.textContent = (firstInYear.getMonth() + 1) + "월";
+            lastMonth = firstInYear.getMonth();
+          } else if (lastMonth === -1) {
+            span.textContent = "1월";
+            lastMonth = 0;
+          }
+          ml.appendChild(span);
+        });
+
+        const body = document.getElementById("heatmapBody");
+        body.innerHTML = "";
+        const dowCol = document.createElement("div");
+        dowCol.className = "dow-col";
+        ["", "월", "", "수", "", "금", ""].forEach((lbl) => {
+          const s = document.createElement("span");
+          s.textContent = lbl;
+          dowCol.appendChild(s);
+        });
+        body.appendChild(dowCol);
+
+        weeks.forEach((col) => {
+          const w = document.createElement("div");
+          w.className = "week-col";
+          col.forEach((d) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cell";
+            if (d.getFullYear() !== currentYear) {
+              btn.classList.add("out");
+              btn.tabIndex = -1;
+            } else {
+              const ds = fmtDate(d);
+              const entry = entries[ds];
+              if (entry && entry.m >= 1 && entry.m <= 5) {
+                btn.dataset.mood = entry.m;
+                btn.setAttribute("aria-label", ds + " " + MOOD_META[entry.m].label);
+              } else {
+                btn.setAttribute("aria-label", ds + " 기록 없음");
+              }
+              if (ds === selectedDate) btn.classList.add("selected");
+              if (ds === TODAY_STR) btn.classList.add("is-today");
+              bindCellPress(btn, ds, () => {
+                selectedDate = ds;
+                calMonth = d.getMonth();
+                renderAll();
+              });
+            }
+            w.appendChild(btn);
+          });
+          body.appendChild(w);
+        });
+      }
+
+      function renderMonthCalendar(entries) {
+        document.getElementById("calMonthTitle").textContent = currentYear + "년 " + (calMonth + 1) + "월";
+        const grid = document.getElementById("calGrid");
+        grid.innerHTML = "";
+
+        const first = new Date(currentYear, calMonth, 1);
+        const daysInMonth = new Date(currentYear, calMonth + 1, 0).getDate();
+        for (let i = 0; i < first.getDay(); i++) {
+          const blank = document.createElement("div");
+          blank.className = "cal-day out";
+          grid.appendChild(blank);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(currentYear, calMonth, day);
+          const ds = fmtDate(d);
+          const entry = entries[ds];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day";
+          btn.innerHTML = "<span>" + day + "</span>" + (entry && entry.n ? "<span class=\"cal-dot\"></span>" : "");
+          if (entry && entry.m >= 1 && entry.m <= 5) btn.dataset.mood = entry.m;
+          if (ds === selectedDate) btn.classList.add("selected");
+          if (ds === TODAY_STR) btn.classList.add("is-today");
+          bindCellPress(btn, ds, () => {
+            selectedDate = ds;
+            renderAll();
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function calcStreak(entries) {
+        const startRef = currentYear === now.getFullYear()
+          ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
+          : new Date(currentYear, 11, 31);
+        let streak = 0;
+        const c = new Date(startRef);
+        const todayEntry = entries[fmtDate(c)];
+        if (!(todayEntry && todayEntry.m >= 1)) {
+          c.setDate(c.getDate() - 1);
+        }
+        while (c.getFullYear() === currentYear) {
+          const e = entries[fmtDate(c)];
+          if (e && e.m >= 1) {
+            streak++;
+            c.setDate(c.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function renderStats(entries) {
+        const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+        let total = 0;
+        Object.values(entries).forEach((e) => {
+          if (e.m >= 1 && e.m <= 5) {
+            counts[e.m]++;
+            total++;
+          }
+        });
+
+        const yearDays = isLeap(currentYear) ? 366 : 365;
+        document.getElementById("statTotal").textContent = total;
+        document.getElementById("statYearDays").textContent = "/ " + yearDays + "일";
+        document.getElementById("statStreak").textContent = calcStreak(entries);
+
+        let topMood = 0, topCount = 0;
+        [5, 4, 3, 2, 1].forEach((m) => {
+          if (counts[m] > topCount) {
+            topCount = counts[m];
+            topMood = m;
+          }
+        });
+
+        const topEl = document.getElementById("statTop");
+        const topSub = document.getElementById("statTopSub");
+        if (topMood) {
+          topEl.textContent = MOOD_META[topMood].label;
+          topSub.textContent = Math.round((topCount / total) * 100) + "% (" + topCount + "일)";
+        } else {
+          topEl.textContent = "-";
+          topSub.textContent = "아직 기록 전";
+        }
+
+        const distBar = document.getElementById("distBar");
+        distBar.innerHTML = "";
+        [5, 4, 3, 2, 1].forEach((m) => {
+          if (counts[m] > 0) {
+            const seg = document.createElement("div");
+            seg.className = "dist-seg";
+            seg.style.width = ((counts[m] / total) * 100) + "%";
+            seg.style.background = MOOD_META[m].color;
+            distBar.appendChild(seg);
+          }
+        });
+
+        const distList = document.getElementById("distList");
+        distList.innerHTML = "";
+        [5, 4, 3, 2, 1].forEach((m) => {
+          const item = document.createElement("div");
+          item.className = "dist-item";
+          item.innerHTML =
+            "<div class=\"dist-chip\" style=\"background:" + MOOD_META[m].color + "\"></div>" +
+            "<span class=\"dist-count\">" + counts[m] + "</span>" +
+            "<span class=\"dist-name\">" + MOOD_META[m].label + "</span>";
+          distList.appendChild(item);
+        });
+      }
+
+      function applyView() {
+        const isYear = activeView === "year";
+        document.getElementById("heatmapSection").hidden = !isYear;
+        document.getElementById("monthSection").hidden = isYear;
+        document.getElementById("viewYearBtn").classList.toggle("active", isYear);
+        document.getElementById("viewMonthBtn").classList.toggle("active", !isYear);
+        document.getElementById("viewYearBtn").setAttribute("aria-selected", String(isYear));
+        document.getElementById("viewMonthBtn").setAttribute("aria-selected", String(!isYear));
+      }
+
+      function renderAll() {
+        document.getElementById("yearLabel").textContent = currentYear;
+        document.getElementById("graphTitle").textContent = currentYear + "년 이끼 기록";
+        document.getElementById("nextYearBtn").disabled = currentYear >= now.getFullYear();
+        document.getElementById("nextMonthBtn").disabled =
+          currentYear >= now.getFullYear() && calMonth >= 11;
+        const entries = getYearEntries(currentYear);
+        renderHero(entries);
+        renderPicker();
+        renderStats(entries);
+        renderHeatmap(entries);
+        renderMonthCalendar(entries);
+        applyView();
+      }
+
+      document.querySelectorAll(".mood-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mood = Number(btn.dataset.mood);
+          const current = readDay(selectedDate);
+          const nextMood = current && current.m === mood ? 0 : mood;
+          lastPaintedDate = nextMood ? selectedDate : null;
+          writeDay(selectedDate, nextMood, document.getElementById("noteInput").value);
+          renderAll();
+          setTimeout(() => { lastPaintedDate = null; }, 450);
+        });
+      });
+
+      const noteInput = document.getElementById("noteInput");
+      noteInput.addEventListener("input", () => {
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => {
+          const current = readDay(selectedDate);
+          writeDay(selectedDate, current ? current.m : 0, noteInput.value);
+          const entries = getYearEntries(currentYear);
+          renderMonthCalendar(entries);
+          document.getElementById("clearDayBtn").hidden = !readDay(selectedDate);
+        }, 350);
+      });
+
+      document.getElementById("clearDayBtn").addEventListener("click", () => {
+        localStorage.removeItem(KEY_PREFIX + selectedDate);
+        noteInput.value = "";
+        showSaved();
+        renderAll();
+      });
+
+      document.getElementById("jumpTodayBtn").addEventListener("click", () => {
+        currentYear = now.getFullYear();
+        selectedDate = TODAY_STR;
+        calMonth = now.getMonth();
+        renderAll();
+      });
+
+      document.getElementById("prevYearBtn").addEventListener("click", () => {
+        currentYear--;
+        selectedDate = currentYear === now.getFullYear() ? TODAY_STR : currentYear + "-01-01";
+        calMonth = parseDate(selectedDate).getMonth();
+        renderAll();
+      });
+
+      document.getElementById("nextYearBtn").addEventListener("click", () => {
+        if (currentYear >= now.getFullYear()) return;
+        currentYear++;
+        selectedDate = currentYear === now.getFullYear() ? TODAY_STR : currentYear + "-01-01";
+        calMonth = parseDate(selectedDate).getMonth();
+        renderAll();
+      });
+
+      document.getElementById("viewYearBtn").addEventListener("click", () => {
+        activeView = "year";
+        sessionStorage.setItem("mood_view", "year");
+        applyView();
+      });
+
+      document.getElementById("viewMonthBtn").addEventListener("click", () => {
+        activeView = "month";
+        sessionStorage.setItem("mood_view", "month");
+        applyView();
+      });
+
+      document.getElementById("prevMonthBtn").addEventListener("click", () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; currentYear--; }
+        renderAll();
+      });
+
+      document.getElementById("nextMonthBtn").addEventListener("click", () => {
+        if (currentYear >= now.getFullYear() && calMonth >= 11) return;
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; currentYear++; }
+        renderAll();
+      });
+
+      applyPalette(getSavedPalette());
+      renderAll();
+      if (!getSavedStoneId()) {
+        openOnboarding();
+      }
+    })();
+  </script>
+</body>
+</html>
